@@ -293,7 +293,10 @@ def draw_ear(p0, p1, p2):
     chain_circle([(x, y, r + 5) for (x, y, r) in pts], OUTLINE)
     # base fur
     chain_circle(pts, FUR_DARK)
-    # gradual darkening toward the tip (two soft bands, no hard edge)
+    # gradual darkening toward the tip (three soft bands, no hard edge)
+    chain_circle([p for i, p in enumerate(pts)
+                  if 0.40 <= i / (n - 1) < 0.55],
+                 lerp(FUR_DARK, EAR_TIP, 0.25))
     chain_circle([p for i, p in enumerate(pts)
                   if 0.55 <= i / (n - 1) < 0.8],
                  lerp(FUR_DARK, EAR_TIP, 0.5))
